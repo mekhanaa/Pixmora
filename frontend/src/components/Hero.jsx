@@ -4,20 +4,12 @@ export default function Hero() {
 
       <div className="hero-banner">
 
-        {/* BANNER IMAGE */}
-        <img
-          src="/images/1000478538.png"
-          alt=""
-        />
+        <img src="/images/1000478538.png" alt="" />
 
-        {/* OVERLAY */}
         <div className="hero-overlay">
 
-          {/* LEFT DESCRIPTION BOX */}
           <div className="hero-info-box">
-
             <h2>Create Freely</h2>
-
             <p>
               Build aesthetic collages,
               remove backgrounds,
@@ -25,16 +17,11 @@ export default function Hero() {
               and explore your imagination
               beautifully with Pixmora.
             </p>
-
           </div>
 
-          {/* CENTER TITLE */}
           <div className="hero-title">
-
             <h1>Pixmora</h1>
-
-           <p>collage maker</p>
-
+            <p>collage maker</p>
           </div>
 
         </div>
@@ -46,41 +33,20 @@ export default function Hero() {
           <div className="top-gallery">
 
             <div className="gallery-item">
-              <img
-                src="/images/1000478543.png"
-                alt=""
-              />
-
-              <div className="gallery-text">
-                
-              </div>
+              <img src="/images/1000478543.png" alt="" />
             </div>
 
             <div className="gallery-item">
-              <img
-                src="/images/1000478542.jpg"
-                alt=""
-              />
-
-              <div className="gallery-text">
-                
-              </div>
+              <img src="/images/1000478542.jpg" alt="" />
             </div>
 
           </div>
 
-          {/* BOTTOM ONE */}
+          {/* BOTTOM TWO */}
           <div className="bottom-gallery">
 
             <div className="gallery-item bottom-item">
-              <img
-                src="/images/scenary.png"
-                alt=""
-              />
-
-              <div className="gallery-text">
-                
-              </div>
+              <img src="/images/scenary.png" alt="" />
             </div>
 
           </div>
