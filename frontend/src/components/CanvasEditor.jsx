@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from "react";
-import { Canvas, FabricImage, Rect } from "fabric";
+import { Canvas, FabricImage, Rect, filters } from "fabric";
 import Toolbar from "./toolbar";
 
 export default function CanvasEditor() {
   const canvasRef = useRef(null);
   const fabricRef = useRef(null);
   const [showCropMenu, setShowCropMenu] = useState(false);
+  const [showFilterMenu, setShowFilterMenu] = useState(false);
   useEffect(() => {
     const canvas = new Canvas(canvasRef.current, {
       width: 800,
@@ -168,6 +169,57 @@ if (cropBoxRef.current) {
   canvas.renderAll();
 };
 
+const applyFilter = async (type) => {
+  const canvas = fabricRef.current;
+
+  const obj = canvas.getActiveObject();
+
+  if (!obj || obj.type !== "image") return;
+
+  obj.filters = [];
+
+  switch (type) {
+
+    case "normal":
+      obj.filters = [];
+      break;
+
+    case "bw":
+      obj.filters.push(
+        new filters.Grayscale()
+      );
+      break;
+
+    case "vintage":
+      obj.filters.push(
+        new filters.Sepia()
+      );
+      break;
+
+    case "warm":
+      obj.filters.push(
+        new filters.Brightness({
+          brightness: 0.08
+        })
+      );
+      break;
+
+    case "cool":
+      obj.filters.push(
+        new filters.Contrast({
+          contrast: 0.12
+        })
+      );
+      break;
+    default:
+      break;
+  }
+
+  obj.applyFilters();
+
+  canvas.renderAll();
+};
+
   // Fabric v6 correct way to resize
   const setCanvasSize = (width, height) => {
     const canvas = fabricRef.current;
@@ -233,9 +285,52 @@ if (cropBoxRef.current) {
   <button onClick={rotateSelected}>
     Rotate
   </button>
-  <button>
+  <div className="canvas-wrapper">
+
+  <button
+    onClick={() =>
+      setShowFilterMenu((prev) => !prev)
+    }
+  >
     Filters
   </button>
+
+  {showFilterMenu && (
+    <div className="canvas-menu">
+
+      <button
+        onClick={() => applyFilter("normal")}
+      >
+        Normal
+      </button>
+
+      <button
+        onClick={() => applyFilter("bw")}
+      >
+        B&W
+      </button>
+
+      <button
+        onClick={() => applyFilter("vintage")}
+      >
+        Vintage
+      </button>
+
+      <button
+        onClick={() => applyFilter("warm")}
+      >
+        Warm
+      </button>
+
+      <button
+        onClick={() => applyFilter("cool")}
+      >
+        Cool
+      </button>
+    </div>
+  )}
+
+</div>
   <button>
     Templates
   </button>
